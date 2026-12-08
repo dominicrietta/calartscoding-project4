@@ -133,7 +133,8 @@ function tick(now) {
   const amp = reduceMotion ? 0 : (.015 + idle * .075) * (1 - still);
   const t = now / 1000;
   const wanderX = (Math.sin(t * .31) + Math.sin(t * .17 + 1.3) * .7) * .6 * amp;
-  const wanderY = (Math.sin(t * .23 + 2.1) + Math.sin(t * .13 + .4) * .7) * .6 * amp;
+  const topDamp = Math.min(1, smooth.y / .25);
+  const wanderY = (Math.sin(t * .23 + 2.1) + Math.sin(t * .13 + .4) * .7) * .6 * amp * topDamp;
 
   if (!locked) {
     root.style.setProperty('--mouse-x', clamp(smooth.x + wanderX).toFixed(4));
